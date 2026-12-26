@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HorizonX ClickType - Dashboard latihan mengetik" />
+  <title>HorizonX ClickType — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-name">
+          <strong>HorizonX</strong>
+          <span>ClickType</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a class="nav-item is-active" href="#dashboard" data-view="dashboard" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="5" height="5" rx="1.2" />
+            <rect x="9" y="2" width="5" height="5" rx="1.2" />
+            <rect x="2" y="9" width="5" height="5" rx="1.2" />
+            <rect x="9" y="9" width="5" height="5" rx="1.2" />
+          </svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="#latihan" data-view="latihan">
+          <svg class="nav-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1.5" y="4" width="13" height="8" rx="1.8" />
+            <path d="M4.5 6.6h.01M7 6.6h.01M9.5 6.6h.01M12 6.6h.01M5.5 9.4h5" />
+          </svg>
+          Latihan
+        </a>
+        <a class="nav-item" href="#statistik" data-view="statistik">
+          <svg class="nav-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 13.5h11" />
+            <path d="M4.5 13.5V9M8 13.5V4.5M11.5 13.5v-6" />
+          </svg>
+          Statistik
+        </a>
+        <a class="nav-item" href="#pengaturan" data-view="pengaturan">
+          <svg class="nav-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 5h6M11.5 5h2M2.5 11h2M7.5 11h6" />
+            <circle cx="10" cy="5" r="1.6" />
+            <circle cx="6" cy="11" r="1.6" />
+          </svg>
+          Pengaturan
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="streak-card">
+          <span class="streak-label">Streak</span>
+          <strong class="streak-value" id="streakValue">0 hari</strong>
+        </div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="topbar-title">
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti ke tema terang" title="Ganti ke tema terang">
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" />
+              <path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M12.4 3.6l-1 1M4.6 11.4l-1 1" />
+            </svg>
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.2 9.4A5.4 5.4 0 0 1 6.6 2.8a5.4 5.4 0 1 0 6.6 6.6Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <section class="view" id="view-dashboard" data-view="dashboard">
+          <section class="page-intro">
+            <div class="page-intro-copy">
+              <h2>Siap latihan mengetik?</h2>
+              <p>Asah kecepatan dan akurasi dengan sesi singkat. Fokus pada konsistensi.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="primary-btn" id="quickStartBtn" type="button">Mulai Cepat</button>
+            </div>
+          </section>
+
+          <section class="board" aria-label="Statistik utama">
+            <div class="board-grid board-grid--4">
+              <div class="metric">
+                <span class="stat-label">WPM</span>
+                <strong class="stat-value" id="statWpm">--</strong>
+                <span class="stat-sub" id="statWpmSub">Belum ada sesi</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Akurasi</span>
+                <strong class="stat-value" id="statAcc">--</strong>
+                <span class="stat-sub" id="statAccSub">Belum ada sesi</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Sesi</span>
+                <strong class="stat-value" id="statSessions">0</strong>
+                <span class="stat-sub">Typing &amp; Click</span>
+              </div>
+              <div class="metric metric--highlight">
+                <span class="stat-label">Terbaik</span>
+                <strong class="stat-value" id="statBest">--</strong>
+                <span class="stat-sub">WPM tertinggi</span>
+              </div>
+            </div>
+            <div class="board-foot">
+              <div class="board-meta">
+                <span>Target <strong id="targetWpm">60</strong> WPM</span>
+                <span>Akurasi <strong id="targetAcc">95%</strong></span>
+                <span>Durasi <strong id="heroDuration">30s</strong></span>
+                <span>CPS terbaik <strong id="heroBestCps">--</strong></span>
+              </div>
+              <div class="board-bar" aria-hidden="true">
+                <span id="goalBar"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="dash-panels">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Ringkasan Latihan</h3>
+              </div>
+              <p class="panel-text" id="panelText">
+                Belum ada data latihan. Mulai sesi cepat untuk mengisi statistik.
+              </p>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill" id="progressFill"></span>
+              </div>
+              <div class="progress-meta">
+                <span>Progres menuju target</span>
+                <strong id="progressLabel">0%</strong>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Aktivitas Terakhir</h3>
+              </div>
+              <ul class="activity-list" id="activityList">
+                <li class="activity-empty">Belum ada aktivitas.</li>
+              </ul>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" id="view-latihan" data-view="latihan" hidden>
+          <div class="practice-tabs" role="tablist" aria-label="Pilih jenis tes">
+            <button class="practice-tab is-active" id="tabTyping" type="button" role="tab" data-practice-tab="typing" aria-selected="true" aria-controls="practiceTyping" tabindex="0">Typing Test</button>
+            <button class="practice-tab" id="tabClick" type="button" role="tab" data-practice-tab="click" aria-selected="false" aria-controls="practiceClick" tabindex="-1">Click Test</button>
+          </div>
+
+          <div class="practice-section" id="practiceTyping" data-practice="typing" role="tabpanel" aria-labelledby="tabTyping">
+          <div class="page-intro">
+            <div class="page-intro-copy">
+              <h2>Uji kecepatan mengetik</h2>
+              <p>Timer dimulai saat karakter pertama diketik. Pilih durasi, lalu mulai.</p>
+            </div>
+            <div class="duration-group" role="group" aria-label="Pilih durasi tes">
+              <button class="duration-btn" type="button" data-duration="15" aria-pressed="false">15s</button>
+              <button class="duration-btn is-active" type="button" data-duration="30" aria-pressed="true">30s</button>
+              <button class="duration-btn" type="button" data-duration="60" aria-pressed="false">60s</button>
+            </div>
+          </div>
+
+          <section class="panel typing-card">
+            <div class="typing-hud">
+              <div class="typing-hud-item">
+                <span class="stat-label">Waktu</span>
+                <strong id="typeTimer">30s</strong>
+              </div>
+              <div class="typing-hud-item">
+                <span class="stat-label">WPM</span>
+                <strong id="typeLiveWpm">0</strong>
+              </div>
+              <div class="typing-hud-item">
+                <span class="stat-label">Akurasi</span>
+                <strong id="typeLiveAcc">100%</strong>
+              </div>
+              <div class="typing-hud-item">
+                <span class="stat-label">Status</span>
+                <strong id="typeStatus">Siap</strong>
+              </div>
+            </div>
+
+            <div class="typing-progress" aria-hidden="true">
+              <span id="typeProgress"></span>
+            </div>
+
+            <div class="typing-area" id="typingArea">
+              <div class="typing-text" id="typingText" aria-label="Teks latihan"></div>
+              <input
+                class="typing-input"
+                id="typingInput"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                aria-label="Ketik di sini"
+              />
+            </div>
+
+            <p class="typing-hint" id="typingHint">Klik area teks, lalu mulai mengetik. Timer berjalan otomatis.</p>
+
+            <div class="typing-actions">
+              <button class="primary-btn" id="restartBtn" type="button">Restart</button>
+              <button class="ghost-btn" id="newTestBtn" type="button">New Test</button>
+            </div>
+          </section>
+
+          <section class="panel result-panel" id="resultPanel" aria-live="polite" hidden>
+            <div class="panel-head">
+              <h3>Hasil Tes</h3>
+              <span class="chip" id="resultChip">30s</span>
+            </div>
+            <div class="result-grid">
+              <article class="stat-card stat-card--accent">
+                <span class="stat-label">WPM</span>
+                <strong class="stat-value" id="resWpm">--</strong>
+                <span class="stat-sub">Net WPM</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Raw WPM</span>
+                <strong class="stat-value" id="resRaw">--</strong>
+                <span class="stat-sub">Semua ketikan</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Akurasi</span>
+                <strong class="stat-value" id="resAcc">--</strong>
+                <span class="stat-sub">Karakter benar</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Correct</span>
+                <strong class="stat-value" id="resCorrect">--</strong>
+                <span class="stat-sub">Karakter benar</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Incorrect</span>
+                <strong class="stat-value" id="resIncorrect">--</strong>
+                <span class="stat-sub">Karakter salah</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Total</span>
+                <strong class="stat-value" id="resTotal">--</strong>
+                <span class="stat-sub">Karakter diketik</span>
+              </article>
+            </div>
+          </section>
+          </div>
+
+          <div class="practice-section" id="practiceClick" data-practice="click" role="tabpanel" aria-labelledby="tabClick" hidden>
+            <div class="page-intro">
+              <div class="page-intro-copy">
+                <h2>Uji kecepatan klik</h2>
+                <p>Klik area secepat mungkin. Timer dimulai pada klik pertama dan berhenti otomatis saat waktu habis.</p>
+              </div>
+              <div class="duration-group" role="group" aria-label="Pilih durasi click test">
+                <button class="click-duration-btn" type="button" data-duration="5" aria-pressed="false">5s</button>
+                <button class="click-duration-btn is-active" type="button" data-duration="10" aria-pressed="true">10s</button>
+                <button class="click-duration-btn" type="button" data-duration="15" aria-pressed="false">15s</button>
+                <button class="click-duration-btn" type="button" data-duration="30" aria-pressed="false">30s</button>
+              </div>
+            </div>
+
+            <section class="panel typing-card click-card">
+              <div class="click-hud">
+                <div class="typing-hud-item">
+                  <span class="stat-label">Waktu</span>
+                  <strong id="clickTimer">10s</strong>
+                </div>
+                <div class="typing-hud-item">
+                  <span class="stat-label">Klik</span>
+                  <strong id="clickCount">0</strong>
+                </div>
+                <div class="typing-hud-item">
+                  <span class="stat-label">CPS</span>
+                  <strong id="clickLiveCps">0</strong>
+                </div>
+                <div class="typing-hud-item">
+                  <span class="stat-label">Tertinggi / dtk</span>
+                  <strong id="clickPeak">0</strong>
+                </div>
+                <div class="typing-hud-item">
+                  <span class="stat-label">Status</span>
+                  <strong id="clickStatus">Siap</strong>
+                </div>
+              </div>
+
+              <div class="typing-progress" aria-hidden="true">
+                <span id="clickProgress"></span>
+              </div>
+
+              <button class="click-area" id="clickArea" type="button" aria-label="Area klik Click Speed Test">
+                <span class="click-area-title" id="clickAreaTitle">Klik untuk mulai</span>
+                <span class="click-area-sub" id="clickAreaSub">Timer dimulai pada klik pertama</span>
+              </button>
+
+              <p class="typing-hint" id="clickHint">Klik pertama dihitung dan langsung memulai timer. Klik setelah waktu habis tidak dihitung.</p>
+
+              <div class="typing-actions">
+                <button class="primary-btn" id="clickRestartBtn" type="button">Restart</button>
+                <button class="ghost-btn" id="clickNewTestBtn" type="button">New Test</button>
+              </div>
+            </section>
+
+            <section class="panel result-panel" id="clickResultPanel" aria-live="polite" hidden>
+              <div class="panel-head">
+                <h3>Hasil Click Test</h3>
+                <span class="chip" id="clickResultChip">10s</span>
+              </div>
+              <div class="result-grid result-grid--4">
+                <article class="stat-card stat-card--accent">
+                  <span class="stat-label">CPS</span>
+                  <strong class="stat-value" id="clickResCps">--</strong>
+                  <span class="stat-sub">Klik per detik</span>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-label">Total Klik</span>
+                  <strong class="stat-value" id="clickResClicks">--</strong>
+                  <span class="stat-sub">Klik tercatat</span>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-label">Tertinggi</span>
+                  <strong class="stat-value" id="clickResPeak">--</strong>
+                  <span class="stat-sub">Klik dalam 1 detik</span>
+                </article>
+                <article class="stat-card">
+                  <span class="stat-label">Durasi</span>
+                  <strong class="stat-value" id="clickResDuration">--</strong>
+                  <span class="stat-sub">Durasi tes</span>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-statistik" data-view="statistik" hidden>
+          <div class="page-intro">
+            <div class="page-intro-copy">
+              <h2>Statistik latihan</h2>
+              <p>Ringkasan seluruh Typing Test dan Click Test yang tersimpan di perangkat ini.</p>
+            </div>
+          </div>
+
+          <section class="board" aria-label="Statistik lengkap">
+            <div class="board-grid board-grid--3">
+              <div class="metric">
+                <span class="stat-label">Total Tes</span>
+                <strong class="stat-value" id="stTotal">0</strong>
+                <span class="stat-sub">Typing &amp; Click</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Sesi Typing</span>
+                <strong class="stat-value" id="stTyping">0</strong>
+                <span class="stat-sub">Total Typing Test</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Sesi Click</span>
+                <strong class="stat-value" id="stClick">0</strong>
+                <span class="stat-sub">Total Click Test</span>
+              </div>
+              <div class="metric metric--highlight">
+                <span class="stat-label">Best WPM</span>
+                <strong class="stat-value" id="stBestWpm">--</strong>
+                <span class="stat-sub">WPM tertinggi</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Average WPM</span>
+                <strong class="stat-value" id="stAvgWpm">--</strong>
+                <span class="stat-sub">Rata-rata Typing</span>
+              </div>
+              <div class="metric metric--highlight">
+                <span class="stat-label">Best CPS</span>
+                <strong class="stat-value" id="stBestCps">--</strong>
+                <span class="stat-sub">CPS tertinggi</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Average CPS</span>
+                <strong class="stat-value" id="stAvgCps">--</strong>
+                <span class="stat-sub">Rata-rata Click</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Total Karakter</span>
+                <strong class="stat-value" id="stChars">0</strong>
+                <span class="stat-sub">Karakter diketik</span>
+              </div>
+              <div class="metric">
+                <span class="stat-label">Total Klik</span>
+                <strong class="stat-value" id="stClicks">0</strong>
+                <span class="stat-sub">Klik tercatat</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-head">
+              <h3>Riwayat Aktivitas</h3>
+              <span class="chip" id="historyCount">0 tes</span>
+            </div>
+
+            <div class="history-toolbar">
+              <div class="filter-group" role="group" aria-label="Filter jenis tes">
+                <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+                <button class="filter-btn" type="button" data-filter="typing" aria-pressed="false">Typing</button>
+                <button class="filter-btn" type="button" data-filter="click" aria-pressed="false">Click</button>
+              </div>
+              <div class="filter-group" role="group" aria-label="Urutkan riwayat">
+                <button class="sort-btn is-active" type="button" data-sort="newest" aria-pressed="true">Terbaru</button>
+                <button class="sort-btn" type="button" data-sort="oldest" aria-pressed="false">Terlama</button>
+              </div>
+              <button class="ghost-btn ghost-btn--danger history-clear-btn" id="historyClearBtn" type="button">Hapus Semua</button>
+            </div>
+
+            <ul class="history-list" id="historyList">
+              <li class="history-empty">Belum ada riwayat.</li>
+            </ul>
+          </section>
+        </section>
+
+        <section class="view" id="view-pengaturan" data-view="pengaturan" hidden>
+          <div class="page-intro">
+            <div class="page-intro-copy">
+              <h2>Pengaturan</h2>
+              <p>Kelola data latihan yang tersimpan di perangkat ini.</p>
+            </div>
+          </div>
+          <section class="panel settings-panel">
+            <div class="panel-head">
+              <h3>Data &amp; Riwayat</h3>
+            </div>
+            <p class="panel-text">Semua sesi Typing Test dan Click Test tersimpan otomatis di perangkat ini. Reset akan menghapus riwayat dan statistik secara permanen.</p>
+            <div class="panel-actions">
+              <button class="ghost-btn ghost-btn--danger" id="resetBtn" type="button">Reset Data</button>
+            </div>
+          </section>
+        </section>
+
+        <div class="modal" id="confirmModal" hidden>
+          <div class="modal-backdrop" id="confirmBackdrop"></div>
+          <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+            <h3 id="confirmTitle">Hapus seluruh data latihan?</h3>
+            <p id="confirmDesc">Semua riwayat Typing Test dan Click Test beserta statistiknya akan dihapus permanen dari perangkat ini. Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="modal-actions">
+              <button class="ghost-btn" id="confirmCancelBtn" type="button">Batal</button>
+              <button class="primary-btn" id="confirmDeleteBtn" type="button">Ya, Hapus Semua</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>HorizonX ClickType</span>
+        <span>v0.1</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
